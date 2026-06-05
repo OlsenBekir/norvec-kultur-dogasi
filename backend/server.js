@@ -3,51 +3,61 @@ const mongoose = require("mongoose");
 const cors = require("cors");
 require("dotenv").config();
 
-// Modelleri İçeri Alıyoruz
+// ✅ MODELLER
 const Tour = require("./models/Tour");
-const Reservation = require("./models/Reservation"); // YENİ: Rezervasyon modelimiz
+const Reservation = require("./models/Reservation");
 
 const app = express();
 const PORT = process.env.PORT || 5001;
 
-// Middleware Ayarları
+// ✅ MIDDLEWARE
 app.use(cors());
 app.use(express.json());
 
-// Veritabanı Bağlantısı
+// ✅ DATABASE
 mongoose
   .connect(process.env.MONGO_URI)
-  .then(() => console.log("MongoDB bağlantısı başarılı."))
-  .catch((err) => console.error("MongoDB bağlantı hatası:", err));
+  .then(() => console.log("✅ MongoDB bağlantısı başarılı"))
+  .catch((err) => console.error("❌ MongoDB hata:", err));
 
 // ==========================================
-// 1. TUR ROTASI: Tüm Turları Listeleme
+// ✅ TOURS
 // ==========================================
+
+app.get("/test", (req, res) => {
+  res.send("TEST OK ✅");
+});
+
+// tüm turlar
 app.get("/api/tours", async (req, res) => {
   try {
     const tours = await Tour.find();
     res.json(tours);
-  } catch (error) {
-    res.status(500).json({ message: "Turlar çekilirken hata oluştu." });
+  } catch {
+    res.status(500).json({ message: "Turlar alınamadı" });
   }
 });
 
-// ==========================================
-// 2. TUR ROTASI: Tek Bir Turun Detayını Getirme
-// ==========================================
+// tek tur
 app.get("/api/tours/:id", async (req, res) => {
   try {
     const tour = await Tour.findById(req.params.id);
-    if (!tour) return res.status(404).json({ message: "Tur bulunamadı." });
+
+    if (!tour) {
+      return res.status(404).json({ message: "Tur bulunamadı" });
+    }
+
     res.json(tour);
-  } catch (error) {
-    res.status(500).json({ message: "Tur detayı çekilirken hata oluştu." });
+  } catch {
+    res.status(500).json({ message: "Tur hatası" });
   }
 });
 
 // ==========================================
-// 3. REZERVASYON ROTASI: Talep Oluşturma (YENİ)
+// ✅ RESERVATIONS
 // ==========================================
+
+// ✅ CREATE (form gönderme)
 app.post("/api/reservations", async (req, res) => {
   try {
     const {
@@ -62,15 +72,13 @@ app.post("/api/reservations", async (req, res) => {
       note,
     } = req.body;
 
-    // Gerekli alanların kontrolü
-    if (!tourId || !fullName || !email || !phone || !startDate || !guests) {
-      return res
-        .status(400)
-        .json({ message: "Lütfen gerekli tüm alanları doldurun." });
+    if (!tourId || !fullName || !email || !phone || !startDate) {
+      return res.status(400).json({
+        message: "Gerekli alanları doldurun",
+      });
     }
 
-    // Yeni rezervasyonu şemaya göre oluşturuyoruz
-    const newReservation = new Reservation({
+    const reservation = new Reservation({
       tourId,
       tourTitle,
       fullName,
@@ -82,32 +90,49 @@ app.post("/api/reservations", async (req, res) => {
       note,
     });
 
-    // Veritabanına kaydediyoruz
-    await newReservation.save();
+    await reservation.save();
 
-    res.status(201).json({
-      success: true,
-      message:
-        "Rezervasyon talebi başarıyla alındı. Sizinle en kısa sürede iletişime geçeceğiz.",
-    });
-  } catch (error) {
-    console.error("Rezervasyon oluşturma hatası:", error);
-    res.status(500).json({ message: "Sunucu hatası, lütfen tekrar deneyin." });
+    res.json({ success: true });
+  } catch (err) {
+    console.error("CREATE ERROR:", err);
+    res.status(500).json({ message: "Server error" });
   }
 });
 
-// Sunucuyu Ateşleme
-app.listen(PORT, () => {
-  console.log(`Server ${PORT} portunda çalışıyor.`);
+// ✅ READ (admin panel için)
+app.get("/api/reservations", async (req, res) => {
+  console.log("✅ GET /api/reservations çalıştı");
+
+  try {
+    const data = await Reservation.find().sort({ createdAt: -1 });
+    res.json(data);
+  } catch (err) {
+    console.error("GET ERROR:", err);
+    res.status(500).json({ message: "Server error" });
+  }
 });
 
-// ✅ YENİ: TÜM REZERVASYONLARI GETİR
-app.get('/api/reservations', async (req, res) => {
+// ==========================================
+// ✅ SERVER START (HER ZAMAN EN SONA)
+// ==========================================
+app.listen(PORT, () => {
+  console.log(`🚀 Server ${PORT} portunda çalışıyor`);
+});
+
+// ✅ STATUS UPDATE
+app.put("/api/reservations/:id", async (req, res) => {
   try {
-    const reservations = await Reservation.find().sort({ createdAt: -1 });
-    res.json(reservations);
-  } catch (error) {
-    console.error("Rezervasyon listeleme hatası:", error);
-    res.status(500).json({ message: "Sunucu hatası" });
+    const { status } = req.body;
+
+    const updated = await Reservation.findByIdAndUpdate(
+      req.params.id,
+      { status },
+      { new: true },
+    );
+
+    res.json(updated);
+  } catch (err) {
+    console.error("UPDATE ERROR:", err);
+    res.status(500).json({ message: "error" });
   }
 });
