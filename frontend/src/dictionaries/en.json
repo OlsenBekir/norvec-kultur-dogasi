@@ -1,0 +1,19 @@
+{
+  "nav": {
+    "title": "NordicTur",
+    "home": "Home",
+    "packages": "Tour Packages"
+  },
+  "hero": {
+    "badge": "Discover Your Dream Vacation",
+    "title": "Unforgettable Journeys Across Magic Destinations",
+    "desc": "From the majestic fjords of Norway to the sunny rivieras and historic wonders of Turkey. Explore the world with expert guides and premium comfort."
+  },
+  "tours": {
+    "title": "Our Popular Tours",
+    "desc": "Carefully crafted, exclusive travel packages filled with culture, history, and adventure.",
+    "fromPrice": "Starting from",
+    "viewDetails": "View Details",
+    "noTours": "No tours available for this language at the moment."
+  }
+}

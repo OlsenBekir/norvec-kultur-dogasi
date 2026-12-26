@@ -1,0 +1,19 @@
+{
+  "nav": {
+    "title": "NordicTur",
+    "home": "Ana Sayfa",
+    "packages": "Tur Paketleri"
+  },
+  "hero": {
+    "badge": "Hayalindeki Tatili Keşfet",
+    "title": "Kuzey Rüyasından Akdeniz Güneşine Unutulmaz Turlar",
+    "desc": "Türkiye'den Norveç'e, Norveç'ten Türkiye'ye uzanan köprüde, en özel rotalar, uzman rehberler ve konforlu konaklama seçenekleriyle dünyayı keşfedin."
+  },
+  "tours": {
+    "title": "Popüler Turlarımız",
+    "desc": "Sizin için özenle hazırladığımız, kültür ve doğa dolu en seçkin seyahat paketleri.",
+    "fromPrice": "Başlayan Fiyatlarla",
+    "viewDetails": "Detayları İncele",
+    "noTours": "Bu dil için şu an aktif bir tur bulunmamaktadır."
+  }
+}

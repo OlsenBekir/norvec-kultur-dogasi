@@ -1,0 +1,19 @@
+{
+  "nav": {
+    "title": "NordicTur",
+    "home": "Hjem",
+    "packages": "Turpakker"
+  },
+  "hero": {
+    "badge": "Oppdag Drømmeferien Din",
+    "title": "Uforglemmelige Reiser til Tyrkias Skjulte Paradiser",
+    "desc": "Utforsk magiske Kappadokia, historiske Istanbul, Svartehavets grønne natur i Samsun og luksuriøse opplevelser på Antalya-rivieraen."
+  },
+  "tours": {
+    "title": "Våre Populære Turer",
+    "desc": "Håndplukkede og eksklusive reisepakker fylt med kultur, historie og fantastiske opplevelser.",
+    "fromPrice": "Fra pris",
+    "viewDetails": "Se Detaljer",
+    "noTours": "Ingen tilgjengelige turer for dette språket akkurat nå."
+  }
+}

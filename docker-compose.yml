@@ -1,17 +1,45 @@
-version: "3.8"
-
 services:
   mongodb:
     image: mongo:latest
     container_name: norvec_db
     restart: always
     ports:
-      - "27018:27017" # Sol tarafı 27018 yaptık!
+      - "127.0.0.1:27018:27017"
     volumes:
       - mongo_data:/data/db
     environment:
       MONGO_INITDB_ROOT_USERNAME: admin
-      MONGO_INITDB_ROOT_PASSWORD: Norvec2026!
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD}
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build: ./backend
+    restart: always
+    ports:
+      - "5001:5001"
+    environment:
+      PORT: 5001
+      ADMIN_TOKEN: ${ADMIN_TOKEN}
+      MONGO_URI: mongodb://admin:${MONGO_PASSWORD}@mongodb:27017/norvec_turizm?authSource=admin
+    depends_on:
+      mongodb:
+        condition: service_healthy
+  frontend:
+    build: ./frontend
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      API_URL: http://backend:5001
+      NEXT_PUBLIC_API_URL: http://localhost:5001
+    volumes:
+      - ./frontend/src:/app/src
+    depends_on:
+      - backend
 
 volumes:
   mongo_data:

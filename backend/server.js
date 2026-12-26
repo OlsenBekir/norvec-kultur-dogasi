@@ -6,6 +6,9 @@ require("dotenv").config();
 // ✅ MODELLER
 const Tour = require("./models/Tour");
 const Reservation = require("./models/Reservation");
+const adminMi = require("./middleware/adminMi");
+const istekSiniri = require("./middleware/istekSiniri");
+const rezervasyonKontrol = require("./middleware/rezervasyonKontrol");
 
 const app = express();
 const PORT = process.env.PORT || 5001;
@@ -58,7 +61,7 @@ app.get("/api/tours/:id", async (req, res) => {
 // ==========================================
 
 // ✅ CREATE (form gönderme)
-app.post("/api/reservations", async (req, res) => {
+app.post("/api/reservations", istekSiniri, rezervasyonKontrol, async (req, res) => {
   try {
     const {
       tourId,
@@ -100,7 +103,7 @@ app.post("/api/reservations", async (req, res) => {
 });
 
 // ✅ READ (admin panel için)
-app.get("/api/reservations", async (req, res) => {
+app.get("/api/reservations", adminMi, async (req, res) => {
   console.log("✅ GET /api/reservations çalıştı");
 
   try {
@@ -120,14 +123,25 @@ app.listen(PORT, () => {
 });
 
 // ✅ STATUS UPDATE
-app.put("/api/reservations/:id", async (req, res) => {
+app.delete("/api/reservations/:id", adminMi, async (req, res) => {
+  try {
+    const silinen = await Reservation.findByIdAndDelete(req.params.id);
+    if (!silinen) return res.status(404).json({ message: "Bulunamadı" });
+    res.json({ success: true });
+  } catch (err) {
+    console.error("DELETE ERROR:", err);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+app.put("/api/reservations/:id", adminMi, async (req, res) => {
   try {
     const { status } = req.body;
 
     const updated = await Reservation.findByIdAndUpdate(
       req.params.id,
       { status },
-      { new: true },
+      { new: true, runValidators: true },
     );
 
     res.json(updated);

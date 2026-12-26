@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+/* İskandinav Teması Renk Ayarları (Tailwind v4 Formatı) */
+@theme {
+  --color-nordic-white: #f8f9fa;
+  --color-nordic-dark: #1a252c;
+  --color-nordic-green: #2d4a43;
+  --color-nordic-gray: #e5e7eb;
+}
+
+body {
+  background-color: var(--color-nordic-white);
+  color: var(--color-nordic-dark);
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
