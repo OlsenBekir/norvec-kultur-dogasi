@@ -14,7 +14,7 @@ const sampleTours = [
       no: "Grimstad og Sør-Norge Sommerdrøm",
     },
     description: {
-      tr: "Ibsenin ve güneşin şehri Grimstad'da yerel kültür, İskandinav beyazı evler ve tekne turu.",
+      tr: "Ibsen’in ve güneşin şehri Grimstad'da yerel kültür, İskandinav beyazı evler ve tekne turu.",
       en: "Local culture, Nordic white houses, and boat tours in Grimstad, the town of Ibsen and sun.",
       no: "Lokal kultur, nordiske hvite hus og båttur i Grimstad, byen til Ibsen og sol.",
     },
@@ -336,7 +336,7 @@ const sampleTours = [
     durationDays: 6,
     price: 89000,
     currency: "TRY",
-    destinations: ["Oslo", "Geiranger", "Alesund"],
+    destinations: ["Oslo", "Geiranger", "Ålesund"],
     itinerary: [
       {
         dayNumber: 1,

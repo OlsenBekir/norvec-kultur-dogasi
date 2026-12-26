@@ -84,9 +84,18 @@ export default async function TourDetailPage({ params }: PageProps) {
       <nav className="max-w-7xl mx-auto px-6 py-6 flex justify-between items-center bg-white border-b">
         <div className="text-xl font-bold text-[#2D4A43]">{dict.nav.title}</div>
 
-        <Link href={`/${lng}`} className="text-sm">
-          ← {dict.nav.home}
-        </Link>
+        <div className="flex items-center gap-4 text-sm">
+          <Link href={`/${lng}`}>← {dict.nav.home}</Link>
+          {["tr", "no", "en"].map((dil) => (
+            <Link
+              key={dil}
+              href={`/${dil}/turlar/${id}`}
+              className={dil === lng ? "font-bold underline" : "text-gray-400"}
+            >
+              {dil.toUpperCase()}
+            </Link>
+          ))}
+        </div>
       </nav>
 
       {/* CONTENT */}
@@ -94,7 +103,11 @@ export default async function TourDetailPage({ params }: PageProps) {
         <div className="bg-white rounded-2xl border p-8 shadow-sm">
           {/* INFO */}
           <span className="text-xs bg-gray-100 px-3 py-1 rounded mb-4 inline-block">
-            {tour.durationDays} Days / {tour.durationDays - 1} Nights
+            {lng === "tr"
+              ? `${tour.durationDays} Gün / ${tour.durationDays - 1} Gece`
+              : lng === "no"
+                ? `${tour.durationDays} dager / ${tour.durationDays - 1} netter`
+                : `${tour.durationDays} Days / ${tour.durationDays - 1} Nights`}
           </span>
 
           <h1 className="text-3xl font-bold mb-4">
@@ -121,7 +134,10 @@ export default async function TourDetailPage({ params }: PageProps) {
                 {dict.tours.fromPrice}
               </span>
               <span className="text-2xl font-bold">
-                {tour.price} {tour.currency}
+                {tour.price.toLocaleString(
+                  lng === "tr" ? "tr-TR" : lng === "no" ? "nb-NO" : "en-GB",
+                )}{" "}
+                {tour.currency}
               </span>
             </div>
 
