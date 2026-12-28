@@ -1,5 +1,6 @@
 "use client";
 
+import { API_URL } from "../lib/api";
 import { adminFetch } from "../lib/adminFetch";
 
 export default function DeleteReservation({ id, setData }: any) {
@@ -7,7 +8,7 @@ export default function DeleteReservation({ id, setData }: any) {
     if (!window.confirm("Bu rezervasyon kalıcı olarak silinsin mi?")) return;
 
     try {
-      const url = `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001"}/api/reservations/${id}`;
+      const url = `${API_URL}/api/reservations/${id}`;
       const res = await adminFetch(url, { method: "DELETE" });
       if (!res.ok) throw new Error("Silinemedi");
       setData((prev: any[]) => prev.filter((item) => item._id !== id));

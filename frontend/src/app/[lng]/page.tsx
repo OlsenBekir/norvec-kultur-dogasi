@@ -1,3 +1,4 @@
+import { SUNUCU_API_URL } from "../../lib/api";
 import Link from "next/link";
 import { getDictionary } from "../../get-dictionary";
 import { Locale } from "../../i18n-config";
@@ -16,7 +17,7 @@ interface Tour {
 // Backend'den turları çeken fonksiyon
 async function getTours(): Promise<Tour[]> {
   try {
-    const res = await fetch(`${process.env.API_URL || "http://localhost:5001"}/api/tours`, {
+    const res = await fetch(`${SUNUCU_API_URL}/api/tours`, {
       cache: "no-store",
     });
     if (!res.ok) throw new Error("Veriler alınamadı");

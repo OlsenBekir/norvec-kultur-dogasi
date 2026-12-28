@@ -1,5 +1,5 @@
 import Footer from "../../components/Footer";
-import ChatBox from "../../components/ChatBox";
+import ChatBox from "../../components/chat/ChatBox";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css"; // ✅ SENDE [lng] içinde olduğu için böyle

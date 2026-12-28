@@ -1,0 +1,12 @@
+// Sohbet penceresinin üç dildeki yazıları
+export const YAZI: Record<string, { ac: string; baslik: string; uyari: string; ornek: string; gonder: string; bekle: string; hata: string }> = {
+  tr: { ac: "💬 Soru sor", baslik: "NordicTur Asistanı", uyari: "Yapay zeka yanıtıdır, hata yapabilir. Lütfen bilgileri teyit edin ve kişisel bilgi yazmayın. Sorular 90 gün saklanır.", ornek: "Sorunuzu yazın", gonder: "Gönder", bekle: "Yazıyor…", hata: "Asistan şu anda cevap veremiyor." },
+  no: { ac: "💬 Spør oss", baslik: "NordicTur-assistenten", uyari: "Svarene er laget av kunstig intelligens og kan være feil. Kontroller opplysningene og ikke skriv personopplysninger. Spørsmål lagres i 90 dager.", ornek: "Skriv spørsmålet ditt", gonder: "Send", bekle: "Skriver…", hata: "Assistenten kan ikke svare akkurat nå." },
+  en: { ac: "💬 Ask us", baslik: "NordicTur assistant", uyari: "AI-generated answers may be wrong. Please verify them and do not enter personal data. Questions are stored for 90 days.", ornek: "Type your question", gonder: "Send", bekle: "Typing…", hata: "The assistant cannot answer right now." },
+};
+
+export const FORM: Record<string, { kutu: string; sizin: string; soru: string; ad: string; email: string; onay: string; gonder: string; tamam: string; hata: string; vazgec: string }> = {
+  tr: { kutu: "Bu sorunun cevabını ekibimizden alabilirsiniz.", soru: "📩 Cevabı e-posta ile iste", sizin: "Cevabını istediğiniz soru:", ad: "Adınız", email: "E-posta", onay: "Bu konuşma hakkında bana e-posta ile ulaşılmasını kabul ediyorum. Bilgilerim en fazla 90 gün saklanır.", gonder: "Cevap iste", tamam: "Sorunuz bize ulaştı. Cevabı e-posta ile göndereceğiz.", hata: "Gönderilemedi. Bilgileri kontrol edin.", vazgec: "Vazgeç" },
+  no: { kutu: "Teamet vårt kan svare på dette spørsmålet.", soru: "📩 Få svaret på e-post", sizin: "Spørsmålet ditt:", ad: "Navnet ditt", email: "E-post", onay: "Jeg samtykker til å bli kontaktet på e-post om denne samtalen. Opplysningene lagres i maks 90 dager.", gonder: "Be om svar", tamam: "Vi har mottatt spørsmålet ditt og svarer på e-post.", hata: "Kunne ikke sende. Kontroller opplysningene.", vazgec: "Avbryt" },
+  en: { kutu: "Our team can answer this question.", soru: "📩 Get the answer by email", sizin: "Your question:", ad: "Your name", email: "Email", onay: "I agree to be contacted by email about this conversation. My details are kept for at most 90 days.", gonder: "Request answer", tamam: "We got your question and will reply by email.", hata: "Could not send. Please check your details.", vazgec: "Cancel" },
+};

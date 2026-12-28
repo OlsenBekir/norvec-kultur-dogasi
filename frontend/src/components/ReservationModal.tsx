@@ -1,5 +1,6 @@
 "use client";
 
+import { API_URL } from "../lib/api";
 import { useState } from "react";
 import PrivacyNotice from "./PrivacyNotice";
 
@@ -52,7 +53,7 @@ export default function ReservationModal({ tour, lng }: any) {
     e.preventDefault();
 
     try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001"}/api/reservations`, {
+      const res = await fetch(`${API_URL}/api/reservations`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

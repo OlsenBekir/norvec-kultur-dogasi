@@ -1,9 +1,11 @@
 "use client";
 
+import type { IletisimKaydi, SoruKaydi } from "../../../../lib/tipler";
+import { API_URL } from "../../../../lib/api";
 import { useEffect, useState } from "react";
 import { adminFetch } from "../../../../lib/adminFetch";
 
-const API = `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001"}/api/chat`;
+const API = `${API_URL}/api/chat`;
 
 async function al(yol: string) {
   const res = await adminFetch(`${API}/${yol}`);
@@ -12,8 +14,8 @@ async function al(yol: string) {
 }
 
 export default function SorularPage() {
-  const [kayitlar, setKayitlar] = useState<any[]>([]);
-  const [iletisimler, setIletisimler] = useState<any[]>([]);
+  const [kayitlar, setKayitlar] = useState<SoruKaydi[]>([]);
+  const [iletisimler, setIletisimler] = useState<IletisimKaydi[]>([]);
   const [durum, setDurum] = useState("Yükleniyor…");
 
   useEffect(() => {
@@ -24,8 +26,8 @@ export default function SorularPage() {
         setKayitlar(sorular);
         setIletisimler(kisiler);
         setDurum(sorular.length || kisiler.length ? "" : "Henüz soru yok.");
-      } catch (err: any) {
-        setDurum(err.message);
+      } catch (err) {
+        setDurum(err instanceof Error ? err.message : "Bir hata oluştu");
       }
     })();
   }, []);
@@ -38,7 +40,7 @@ export default function SorularPage() {
   };
 
   // Liste en yeniden eskiye gelir; konuşma içinde eskiden yeniye gösterilir
-  const gruplar = new Map<string, any[]>();
+  const gruplar = new Map<string, SoruKaydi[]>();
   for (const k of kayitlar) {
     const no = k.konusma || k._id;
     gruplar.set(no, [k, ...(gruplar.get(no) || [])]);

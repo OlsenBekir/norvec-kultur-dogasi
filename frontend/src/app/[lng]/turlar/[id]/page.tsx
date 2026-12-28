@@ -1,3 +1,4 @@
+import { SUNUCU_API_URL } from "../../../../lib/api";
 import Link from "next/link";
 import { getDictionary } from "../../../../get-dictionary";
 import { Locale } from "../../../../i18n-config";
@@ -25,7 +26,7 @@ interface Tour {
 
 async function getTourDetail(id: string): Promise<Tour | null> {
   try {
-    const res = await fetch(`${process.env.API_URL || "http://localhost:5001"}/api/tours/${id}`, {
+    const res = await fetch(`${SUNUCU_API_URL}/api/tours/${id}`, {
       cache: "no-store",
     });
     if (!res.ok) return null;

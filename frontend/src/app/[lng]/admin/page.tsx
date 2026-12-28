@@ -1,5 +1,6 @@
 "use client";
 
+import { API_URL } from "../../../lib/api";
 import { useEffect, useState } from "react";
 import ReservationActions from "../../../components/ReservationActions";
 import { adminFetch } from "../../../lib/adminFetch";
@@ -10,7 +11,7 @@ export default function AdminPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    adminFetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001"}/api/reservations`)
+    adminFetch(`${API_URL}/api/reservations`)
       .then((res) => res.json())
       .then((res) => {
         setData(res);

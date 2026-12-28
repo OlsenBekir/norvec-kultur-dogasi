@@ -1,5 +1,6 @@
 "use client";
 
+import { API_URL } from "../lib/api";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { adminFetch } from "../lib/adminFetch";
@@ -11,7 +12,7 @@ export default function ReservationActions({ id, setData }: any) {
     setLoading(true);
 
     try {
-      const res = await adminFetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001"}/api/reservations/${id}`, {
+      const res = await adminFetch(`${API_URL}/api/reservations/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ status }),
