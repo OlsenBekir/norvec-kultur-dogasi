@@ -23,6 +23,8 @@ services:
       - "5001:5001"
     environment:
       PORT: 5001
+      OLLAMA_URL: http://host.docker.internal:11434
+      OLLAMA_MODEL: qwen3.5:4b
       ADMIN_TOKEN: ${ADMIN_TOKEN}
       MONGO_URI: mongodb://admin:${MONGO_PASSWORD}@mongodb:27017/norvec_turizm?authSource=admin
     depends_on:

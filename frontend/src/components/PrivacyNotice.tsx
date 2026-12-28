@@ -1,6 +1,4 @@
-// Şirket kurulunca yalnızca bu iki satırı değiştir
-const SIRKET = "[ŞİRKET ADI]";
-const EPOSTA = "[E-POSTA]";
+import { SIRKET, EPOSTA } from "../lib/sirket";
 
 const METIN: Record<string, { baslik: string; metin: string }> = {
   tr: {

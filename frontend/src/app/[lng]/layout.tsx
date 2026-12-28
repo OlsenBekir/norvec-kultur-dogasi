@@ -1,3 +1,5 @@
+import Footer from "../../components/Footer";
+import ChatBox from "../../components/ChatBox";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css"; // ✅ SENDE [lng] içinde olduğu için böyle
@@ -43,6 +45,8 @@ export default async function RootLayout({ children, params }: LayoutProps) {
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         {children}
+        <Footer lng={(await params).lng} />
+        <ChatBox lng={(await params).lng} />
 
         {/* ✅ TOAST (GLOBAL) */}
         <Toaster position="top-right" />
