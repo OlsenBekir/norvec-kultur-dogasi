@@ -1,7 +1,8 @@
 "use client";
 
 import { API_URL } from "../lib/api";
-import { useState } from "react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
+import type { Tur } from "../lib/tipler";
 import PrivacyNotice from "./PrivacyNotice";
 
 const HATALAR: Record<string, { en: string; no: string }> = {
@@ -17,7 +18,7 @@ const HATALAR: Record<string, { en: string; no: string }> = {
   },
 };
 
-export default function ReservationModal({ tour, lng }: any) {
+export default function ReservationModal({ tour, lng }: { tour: Tur; lng: string }) {
   const [open, setOpen] = useState(false);
   const [sent, setSent] = useState(false);
   const t = (tr: string, no: string, en: string) =>
@@ -32,7 +33,7 @@ export default function ReservationModal({ tour, lng }: any) {
     note: "",
   });
 
-  const handleChange = (e: any) => {
+  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
@@ -49,7 +50,7 @@ export default function ReservationModal({ tour, lng }: any) {
     return t("Bir hata oluştu", "Noe gikk galt", "Something went wrong");
   };
 
-  const submit = async (e: any) => {
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
 
     try {

@@ -15,3 +15,31 @@ export type IletisimKaydi = {
   soru?: string;
   createdAt: string;
 };
+
+type CokDilli = { [dil: string]: string };
+
+export type Tur = {
+  _id: string;
+  tourDirection: string;
+  title: CokDilli;
+  description: CokDilli;
+  durationDays: number;
+  price: number;
+  currency: string;
+  destinations: string[];
+  itinerary: { dayNumber: number; dayTitle: CokDilli; dayText: CokDilli }[];
+};
+
+export type Rezervasyon = {
+  _id: string;
+  tourTitle: string;
+  fullName: string;
+  email: string;
+  phone: string;
+  startDate?: string;
+  guests: number;
+  userLocale: string;
+  note?: string;
+  status?: "PENDING" | "CONFIRMED" | "CANCELLED";
+  createdAt: string;
+};

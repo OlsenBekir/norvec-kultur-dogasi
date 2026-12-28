@@ -3,7 +3,7 @@ import ChatBox from "../../components/chat/ChatBox";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css"; // ✅ SENDE [lng] içinde olduğu için böyle
-import { i18n, Locale } from "../../i18n-config";
+import { i18n } from "../../i18n-config";
 import type { ReactNode } from "react";
 import { Toaster } from "react-hot-toast";
 
@@ -34,19 +34,21 @@ export async function generateStaticParams() {
 // ✅ TYPE
 interface LayoutProps {
   children: ReactNode;
-  params: { lng: Locale };
+  params: Promise<{ lng: string }>;
 }
 
 // ✅ ROOT LAYOUT
 export default async function RootLayout({ children, params }: LayoutProps) {
+  const { lng } = await params;
+
   return (
-    <html lang={(await params).lng}>
+    <html lang={lng}>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         {children}
-        <Footer lng={(await params).lng} />
-        <ChatBox lng={(await params).lng} />
+        <Footer lng={lng} />
+        <ChatBox lng={lng} />
 
         {/* ✅ TOAST (GLOBAL) */}
         <Toaster position="top-right" />

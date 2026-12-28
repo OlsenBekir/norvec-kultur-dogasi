@@ -15,7 +15,7 @@ function getLocale(request: NextRequest): string {
   return detectedLocale || i18n.defaultLocale;
 }
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
 
   // Eğer URL zaten desteklenen bir dil kodu içeriyorsa (/tr, /no, /en) hiçbir şey yapma

@@ -1,18 +1,8 @@
+import type { Tur as Tour } from "../../lib/tipler";
 import { SUNUCU_API_URL } from "../../lib/api";
 import Link from "next/link";
 import { getDictionary } from "../../get-dictionary";
 import { Locale } from "../../i18n-config";
-
-interface Tour {
-  _id: string;
-  tourDirection: string;
-  title: { [key: string]: string };
-  description: { [key: string]: string };
-  durationDays: number;
-  price: number;
-  currency: string;
-  destinations: string[];
-}
 
 // Backend'den turları çeken fonksiyon
 async function getTours(): Promise<Tour[]> {
@@ -29,12 +19,12 @@ async function getTours(): Promise<Tour[]> {
 }
 
 interface PageProps {
-  params: Promise<{ lng: Locale }> | { lng: Locale };
+  params: Promise<{ lng: string }>;
 }
 
 export default async function Home({ params }: PageProps) {
   const resolvedParams = await params;
-  const lng = resolvedParams.lng;
+  const lng = resolvedParams.lng as Locale;
 
   // Sözlüğü ve turları çekiyoruz
   const dict = await getDictionary(lng);

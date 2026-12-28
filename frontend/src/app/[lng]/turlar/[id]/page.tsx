@@ -1,3 +1,4 @@
+import type { Tur as Tour } from "../../../../lib/tipler";
 import { SUNUCU_API_URL } from "../../../../lib/api";
 import Link from "next/link";
 import { getDictionary } from "../../../../get-dictionary";
@@ -5,24 +6,6 @@ import { Locale } from "../../../../i18n-config";
 
 // ✅ YENİ EKLEDİĞİMİZ IMPORT
 import ReservationModal from "../../../../components/ReservationModal";
-
-interface ItineraryItem {
-  dayNumber: number;
-  dayTitle: { [key: string]: string };
-  dayText: { [key: string]: string };
-}
-
-interface Tour {
-  _id: string;
-  tourDirection: string;
-  title: { [key: string]: string };
-  description: { [key: string]: string };
-  durationDays: number;
-  price: number;
-  currency: string;
-  destinations: string[];
-  itinerary: ItineraryItem[];
-}
 
 async function getTourDetail(id: string): Promise<Tour | null> {
   try {
@@ -38,12 +21,13 @@ async function getTourDetail(id: string): Promise<Tour | null> {
 }
 
 interface PageProps {
-  params: Promise<{ lng: Locale; id: string }> | { lng: Locale; id: string };
+  params: Promise<{ lng: string; id: string }>;
 }
 
 export default async function TourDetailPage({ params }: PageProps) {
   const resolvedParams = await params;
-  const { lng, id } = resolvedParams;
+  const { id } = resolvedParams;
+  const lng = resolvedParams.lng as Locale;
 
   const dict = await getDictionary(lng);
   const tour = await getTourDetail(id);

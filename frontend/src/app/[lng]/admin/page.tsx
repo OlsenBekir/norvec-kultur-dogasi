@@ -1,18 +1,22 @@
 "use client";
 
 import { API_URL } from "../../../lib/api";
+import type { Rezervasyon } from "../../../lib/tipler";
 import { useEffect, useState } from "react";
 import ReservationActions from "../../../components/ReservationActions";
 import { adminFetch } from "../../../lib/adminFetch";
 import DeleteReservation from "../../../components/DeleteReservation";
 
 export default function AdminPage() {
-  const [data, setData] = useState<any[]>([]);
+  const [data, setData] = useState<Rezervasyon[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     adminFetch(`${API_URL}/api/reservations`)
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error("Rezervasyonlar alınamadı");
+        return res.json();
+      })
       .then((res) => {
         setData(res);
         setLoading(false);

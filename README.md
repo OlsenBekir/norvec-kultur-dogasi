@@ -68,3 +68,28 @@ This is a development setup, not ready for production. Still to do:
 - Automated database backups
 - Company name and contact email in the privacy notice
 - Deleting reservations 12 months after the tour date (currently manual)
+
+## Project structure
+
+| Folder | Content |
+|---|---|
+| `backend/routes` | HTTP endpoints |
+| `backend/services` | Assistant rules and the Ollama call |
+| `backend/middleware` | Auth, rate limit, validation, error handling |
+| `backend/models` | MongoDB models |
+| `backend/test` | Unit and API tests |
+| `frontend/src/app` | Pages |
+| `frontend/src/components` | UI components (`chat/` holds the assistant window) |
+| `frontend/src/lib` | API address, shared types, helpers |
+
+## Checks before committing
+
+```bash
+docker compose exec backend npm test
+docker compose exec frontend npx tsc --noEmit
+docker compose exec frontend npm run lint
+```
+
+## AI assistant
+
+The assistant uses [Ollama](https://ollama.com) running on the host machine: `ollama pull qwen3.5:4b`.

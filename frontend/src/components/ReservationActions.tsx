@@ -1,11 +1,15 @@
 "use client";
 
 import { API_URL } from "../lib/api";
+import type { Dispatch, SetStateAction } from "react";
+import type { Rezervasyon } from "../lib/tipler";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { adminFetch } from "../lib/adminFetch";
 
-export default function ReservationActions({ id, setData }: any) {
+type Props = { id: string; setData: Dispatch<SetStateAction<Rezervasyon[]>> };
+
+export default function ReservationActions({ id, setData }: Props) {
   const [loading, setLoading] = useState(false);
 
   const updateStatus = async (status: string) => {
@@ -18,10 +22,11 @@ export default function ReservationActions({ id, setData }: any) {
         body: JSON.stringify({ status }),
       });
 
+      if (!res.ok) throw new Error("Güncellenemedi");
       const updated = await res.json();
 
       // ✅ UI UPDATE
-      setData((prev: any[]) =>
+      setData((prev) =>
         prev.map((item) =>
           item._id === id ? { ...item, status: updated.status } : item,
         ),
@@ -33,7 +38,7 @@ export default function ReservationActions({ id, setData }: any) {
           ? "Rezervasyon Onaylandı ✅"
           : "Rezervasyon İptal Edildi ❌",
       );
-    } catch (err) {
+    } catch {
       toast.error("Bir hata oluştu ❌");
     }
 
