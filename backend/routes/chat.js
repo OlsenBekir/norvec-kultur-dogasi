@@ -15,31 +15,11 @@ function sinir(req, res, next) {
   next();
 }
 
-// Para ve sözleşme konularına model değil, bu sabit cevap verilir
-const HASSAS = /u[çc]ak|u[çc]u[şs]|dahil|iptal|iade|vize|sigorta|flight|includ|cancel|refund|visa|insurance|\bfly|inkluder|avbestill|refusjon|visum|forsikring/;
-const KESIN_CEVAP = {
-  tr: "Uçuş, fiyata dahil olanlar, iptal, iade, vize ve sigorta konularında kesin bilgi veremiyorum. Lütfen tur sayfasındaki rezervasyon formundan sorun.",
-  no: "Jeg kan ikke gi sikker informasjon om fly, hva som er inkludert, avbestilling, refusjon, visum eller forsikring. Spør oss via bestillingsskjemaet på tursiden.",
-  en: "I cannot give reliable information about flights, what is included, cancellation, refunds, visas or insurance. Please ask us using the reservation form on the tour page.",
-};
-
-// Modele bırakılmayan diğer durumlar
-const ILETISIM = /geri d[öo]n[üu][şs] (yap|al)|beni aray|bana ula[şs]|size (nas[ıi]l )?ula[şs]|ileti[şs]im|yetkili|kontakt|ring meg|contact|call me|get back to me|snakke med/;
-const SELAM = /^(merhaba|selam|hei|hallo|hello|hi)[\s,!.]*(nas[ıi]ls[ıi]n([ıi]z)?|hvordan går det|how are you)?[\s?!.]*$/;
-const LISTE = /tur(lar|la r)? ?hakk|hangi turlar|turlar[ıi]n[ıi]z neler|which tours|what tours|about (the|your) tours|hvilke turer/;
-// Modelin cevabında bunlar geçerse cevap gösterilmez
-const RISKLI = /u[çc]u[şs]|u[çc]ak|dahil|flight|includ|inkluder|\bfly(et|reise)?\b/i;
-
-const SABIT = {
-  tr: { selam: "Merhaba! Turlar, süreler ve fiyatlar hakkında sorularınızı yanıtlayabilirim.", iletisim: "Elbette. Aşağıdaki kutudan e-postanızı bırakabilirsiniz.", bilmiyorum: "Bu konuda kesin bilgim yok.", konudisi: "Yalnızca turlarımızla ilgili sorularda yardımcı olabilirim.", gun: "gün", hangisi: "Hangisini merak ediyorsunuz?" },
-  no: { selam: "Hei! Jeg kan svare på spørsmål om turene, varighet og priser.", iletisim: "Selvfølgelig. Legg igjen e-posten din i boksen nedenfor.", bilmiyorum: "Jeg har ikke sikker informasjon om dette.", konudisi: "Jeg kan bare hjelpe med spørsmål om turene våre.", gun: "dager", hangisi: "Hvilken vil du vite mer om?" },
-  en: { selam: "Hello! I can answer questions about our tours, durations and prices.", iletisim: "Of course. You can leave your email in the box below.", bilmiyorum: "I do not have reliable information about that.", konudisi: "I can only help with questions about our tours.", gun: "days", hangisi: "Which one would you like to know about?" },
-};
+const { SABIT, gizle, kuralCevabi, listeIstiyorMu, modelCevabi } = require("../services/chatKurallari");
 
 // E-posta ve telefon numaralarını gizleyip soruyu kaydeder
 const ChatLog = require("../models/ChatLog");
 const adminMi = require("../middleware/adminMi");
-const gizle = (m) => m.replace(/\S+@\S+/g, "[e-posta]").replace(/\+?\d[\d ()-]{6,}\d/g, "[telefon]");
 
 function kaydet(req, res, next) {
   const asil = res.json.bind(res);
@@ -115,13 +95,8 @@ router.post("/", sinir, kaydet, async (req, res) => {
   const lng = ["tr", "no", "en"].includes(req.body?.lng) ? req.body.lng : "tr";
   if (!soru || soru.length > 500) return res.status(400).json({ message: "Soru boş veya çok uzun" });
 
-  const kucuk = `${soru.toLocaleLowerCase("tr")} ${soru.toLowerCase()}`;
-  if (HASSAS.test(kucuk)) return res.json({ answer: KESIN_CEVAP[lng], teklif: true });
-
-  const biçimler = [soru.toLocaleLowerCase("tr"), soru.toLowerCase()];
-  const uyar = (kural) => biçimler.some((b) => kural.test(b));
-  if (uyar(SELAM)) return res.json({ answer: SABIT[lng].selam });
-  if (uyar(ILETISIM)) return res.json({ answer: SABIT[lng].iletisim, teklif: true });
+  const hazir = kuralCevabi(soru, lng);
+  if (hazir) return res.json(hazir);
 
   try {
     // Sitedeki kuralın aynısı: tr sayfası TR_TO_NO, diğerleri NO_TO_TR
@@ -136,7 +111,7 @@ router.post("/", sinir, kaydet, async (req, res) => {
       .join("\n");
 
     // Tur listesi modelden değil, doğrudan veritabanından
-    if (uyar(LISTE)) {
+    if (listeIstiyorMu(soru)) {
       const satirlar = turlar.map((t) => `• ${m(t.title)}: ${t.durationDays} ${SABIT[lng].gun}, ${t.price} ${t.currency}`);
       return res.json({ answer: `${satirlar.join("\n")}\n\n${SABIT[lng].hangisi}` });
     }
@@ -173,11 +148,7 @@ ${bilgi}`;
     });
     if (!cevap.ok) throw new Error(`Ollama ${cevap.status}: ${await cevap.text()}`);
     const veri = await cevap.json();
-    const ham = veri.message.content.trim();
-    if (/NOANSWER|\[\s*HELP\s*\]/i.test(ham)) return res.json({ answer: SABIT[lng].bilmiyorum, teklif: true });
-    if (/OFFTOPIC/i.test(ham)) return res.json({ answer: SABIT[lng].konudisi });
-    if (RISKLI.test(ham)) return res.json({ answer: KESIN_CEVAP[lng], teklif: true });
-    res.json({ answer: ham });
+    res.json(modelCevabi(veri.message.content, lng));
   } catch (err) {
     console.error("CHAT ERROR:", err);
     res.status(503).json({ message: "Asistan şu anda cevap veremiyor." });
