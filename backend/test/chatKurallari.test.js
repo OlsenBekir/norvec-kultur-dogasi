@@ -40,3 +40,8 @@ test("e-posta ve telefon gizlenir, fiyat gizlenmez", () => {
   assert.strictEqual(gizle("a@b.no +47 900 00 000"), "[e-posta] [telefon]");
   assert.strictEqual(gizle("28000 TRY"), "28000 TRY");
 });
+
+test("tarihler telefon sanılmaz", () => {
+  assert.strictEqual(gizle("2099-01-15 tarihinde"), "2099-01-15 tarihinde");
+  assert.strictEqual(gizle("90000000"), "[telefon]");
+});

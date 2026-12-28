@@ -22,7 +22,9 @@ const SABIT = {
 };
 
 // E-posta ve telefon numaralarını kayıttan önce gizler
-const gizle = (m) => m.replace(/\S+@\S+/g, "[e-posta]").replace(/\+?\d[\d ()-]{6,}\d/g, "[telefon]");
+const TARIH = /^(\d{4}-\d{2}-\d{2}|\d{2}-\d{2}-\d{4})$/;
+const gizle = (m) =>
+  m.replace(/\S+@\S+/g, "[e-posta]").replace(/\+?\d[\d ()-]{6,}\d/g, (x) => (TARIH.test(x) ? x : "[telefon]"));
 
 // Türkçe ve İngilizce küçük harf kuralları farklı olduğu için ikisi de denenir
 const uyar = (soru, kural) => [soru.toLocaleLowerCase("tr"), soru.toLowerCase()].some((b) => kural.test(b));
@@ -46,4 +48,15 @@ function modelCevabi(metin, lng) {
   return { answer: ham };
 }
 
-module.exports = { SABIT, gizle, kuralCevabi, listeIstiyorMu, modelCevabi };
+// İletişim formu: onay ve geçerli bilgiler yoksa null döner
+function iletisimBilgisi(govde) {
+  const { konusma, lng, onay, soru } = govde || {};
+  const ad = typeof govde?.ad === "string" ? govde.ad.trim() : "";
+  const email = typeof govde?.email === "string" ? govde.email.trim() : "";
+  if (onay !== true || !ad || ad.length > 100) return null;
+  if (email.length > 200 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return null;
+  if (!/^[a-z0-9]{4,12}$/.test(konusma)) return null;
+  return { konusma, ad, email, lng, soru: typeof soru === "string" ? gizle(soru.trim().slice(0, 500)) : "" };
+}
+
+module.exports = { iletisimBilgisi, SABIT, gizle, kuralCevabi, listeIstiyorMu, modelCevabi };
