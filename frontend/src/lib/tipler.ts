@@ -24,6 +24,7 @@ export type Tur = {
   title: CokDilli;
   description: CokDilli;
   durationDays: number;
+  nights?: number;
   price: number;
   currency: string;
   destinations: string[];

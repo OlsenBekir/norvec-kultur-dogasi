@@ -24,6 +24,7 @@ const TourSchema = new mongoose.Schema(
     },
 
     durationDays: { type: Number, required: true },
+    nights: Number, // boşsa gün sayısı - 1
     price: { type: Number, required: true },
     currency: { type: String, required: true, default: "TRY" },
     destinations: [{ type: String }], // Şehir isimleri (Örn: Oslo, Bergen) sabit kalabilir

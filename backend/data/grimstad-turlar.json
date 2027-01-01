@@ -1,0 +1,141 @@
+[
+  {
+    "tourDirection": "TR_TO_NO",
+    "title": {
+      "tr": "Güney Norveç Keşfi",
+      "en": "Discover South Norway",
+      "no": "Oppdag Sørlandet"
+    },
+    "description": {
+      "tr": "Norveç'i görün: edebiyat, şehir ve doğa. Türkçe rehberlik ve program dahil; uçak, otel, yemek, biletler ve ulaşım dahil değil.",
+      "en": "See Norway: literature, city and nature. Turkish-speaking guide and planning included; flights, hotel, meals, tickets and transport not included.",
+      "no": "Se Norge: litteratur, by og natur. Tyrkisktalende guide og program er inkludert; fly, hotell, mat, billetter og transport er ikke inkludert."
+    },
+    "durationDays": 3,
+    "nights": 4,
+    "price": 43000,
+    "currency": "TRY",
+    "destinations": [
+      "Grimstad",
+      "Kristiansand",
+      "Vennesla"
+    ],
+    "itinerary": [
+      {
+        "dayNumber": 1,
+        "dayTitle": {
+          "tr": "Ibsen ve Hamsun'un şehri",
+          "en": "The town of Ibsen and Hamsun",
+          "no": "Ibsens og Hamsuns by"
+        },
+        "dayText": {
+          "tr": "Grimstad'da iki büyük yazarın izinde, hikâyeler eşliğinde bir gün.",
+          "en": "A day in Grimstad following two great authors, with stories along the way.",
+          "no": "En dag i Grimstad i sporene til to store forfattere, med historier underveis."
+        }
+      },
+      {
+        "dayNumber": 2,
+        "dayTitle": {
+          "tr": "Güneyin şehri Kristiansand",
+          "en": "Kristiansand, city of the south",
+          "no": "Sørlandsbyen Kristiansand"
+        },
+        "dayText": {
+          "tr": "Eski ahşap evler ve deniz kıyısı; ardından grupça seçim: sanat müzesi ya da hayvanat bahçesi.",
+          "en": "Old wooden houses and the seafront, then the group chooses: art museum or zoo.",
+          "no": "Gamle trehus og sjøfronten, deretter velger gruppen: kunstmuseum eller dyrepark."
+        }
+      },
+      {
+        "dayNumber": 3,
+        "dayTitle": {
+          "tr": "Nehir boyunca tahta yol",
+          "en": "The wooden path along the river",
+          "no": "Treveien langs elva"
+        },
+        "dayText": {
+          "tr": "Vennesla'da tomruk taşımacılığının hikâyesi, unutulmaz bir yürüyüş ve ateş başında yemek (yol mevsime bağlı açıktır).",
+          "en": "The story of timber floating in Vennesla, an unforgettable walk and food by the fire (the path is open seasonally).",
+          "no": "Historien om tømmerfløting i Vennesla, en uforglemmelig tur og mat ved bålet (stien er sesongåpen)."
+        }
+      }
+    ]
+  },
+  {
+    "tourDirection": "TR_TO_NO",
+    "title": {
+      "tr": "Güney Norveç: Kültür ve Eğitim",
+      "en": "South Norway: Culture and Education",
+      "no": "Sørlandet: Kultur og utdanning"
+    },
+    "description": {
+      "tr": "Norveç'i anlayın: gezinin üstüne çocuk ve okul günü. Türkçe rehberlik ve program dahil; uçak, otel, yemek, biletler ve ulaşım dahil değil.",
+      "en": "Understand Norway: the tour plus a day on childhood and school. Turkish-speaking guide and planning included; flights, hotel, meals, tickets and transport not included.",
+      "no": "Forstå Norge: turen pluss en dag om barndom og skole. Tyrkisktalende guide og program er inkludert; fly, hotell, mat, billetter og transport er ikke inkludert."
+    },
+    "durationDays": 4,
+    "nights": 5,
+    "price": 30000,
+    "currency": "TRY",
+    "destinations": [
+      "Grimstad",
+      "Kristiansand",
+      "Vennesla"
+    ],
+    "itinerary": [
+      {
+        "dayNumber": 1,
+        "dayTitle": {
+          "tr": "Ibsen ve Hamsun'un şehri",
+          "en": "The town of Ibsen and Hamsun",
+          "no": "Ibsens og Hamsuns by"
+        },
+        "dayText": {
+          "tr": "Grimstad'da iki büyük yazarın izinde, hikâyeler eşliğinde bir gün.",
+          "en": "A day in Grimstad following two great authors, with stories along the way.",
+          "no": "En dag i Grimstad i sporene til to store forfattere, med historier underveis."
+        }
+      },
+      {
+        "dayNumber": 2,
+        "dayTitle": {
+          "tr": "Güneyin şehri Kristiansand",
+          "en": "Kristiansand, city of the south",
+          "no": "Sørlandsbyen Kristiansand"
+        },
+        "dayText": {
+          "tr": "Eski ahşap evler ve deniz kıyısı; ardından grupça seçim: sanat müzesi ya da hayvanat bahçesi.",
+          "en": "Old wooden houses and the seafront, then the group chooses: art museum or zoo.",
+          "no": "Gamle trehus og sjøfronten, deretter velger gruppen: kunstmuseum eller dyrepark."
+        }
+      },
+      {
+        "dayNumber": 3,
+        "dayTitle": {
+          "tr": "Nehir boyunca tahta yol",
+          "en": "The wooden path along the river",
+          "no": "Treveien langs elva"
+        },
+        "dayText": {
+          "tr": "Vennesla'da tomruk taşımacılığının hikâyesi, unutulmaz bir yürüyüş ve ateş başında yemek (yol mevsime bağlı açıktır).",
+          "en": "The story of timber floating in Vennesla, an unforgettable walk and food by the fire (the path is open seasonally).",
+          "no": "Historien om tømmerfløting i Vennesla, en uforglemmelig tur og mat ved bålet (stien er sesongåpen)."
+        }
+      },
+      {
+        "dayNumber": 4,
+        "dayTitle": {
+          "tr": "Norveç'te çocuk ve okul",
+          "en": "Childhood and school in Norway",
+          "no": "Barndom og skole i Norge"
+        },
+        "dayText": {
+          "tr": "Norveçliler çocuklarını nasıl yetiştiriyor? Anaokulu, okul ya da üniversite ziyareti (kurumun iznine bağlı, okul günlerinde) ve eğitim üzerine sohbet.",
+          "en": "How do Norwegians raise their children? A visit to a kindergarten, school or university (subject to permission, on school days) and a conversation about education.",
+          "no": "Hvordan oppdrar nordmenn barna sine? Besøk i barnehage, skole eller universitet (avhengig av tillatelse, på skoledager) og en samtale om utdanning."
+        }
+      }
+    ]
+  }
+]

@@ -6,73 +6,7 @@ const sampleTours = [
   // ==========================================
   // TURKISH CUSTOMERS TO NORWAY (TR_TO_NO)
   // ==========================================
-  {
-    tourDirection: "TR_TO_NO",
-    title: {
-      tr: "Grimstad ve Güney Norveç Yaz Rüyası",
-      en: "Grimstad & South Norway Summer Dream",
-      no: "Grimstad og Sør-Norge Sommerdrøm",
-    },
-    description: {
-      tr: "Ibsen’in ve güneşin şehri Grimstad'da yerel kültür, İskandinav beyazı evler ve tekne turu.",
-      en: "Local culture, Nordic white houses, and boat tours in Grimstad, the town of Ibsen and sun.",
-      no: "Lokal kultur, nordiske hvite hus og båttur i Grimstad, byen til Ibsen og sol.",
-    },
-    durationDays: 4,
-    price: 35000,
-    currency: "TRY",
-    destinations: ["Grimstad", "Kristiansand", "Arendal"],
-    itinerary: [
-      {
-        dayNumber: 1,
-        dayTitle: {
-          tr: "Norveç'e Varış ve Grimstad'a Geçiş",
-          en: "Arrival in Norway & Transfer to Grimstad",
-          no: "Ankomst i Norge og overføring til Grimstad",
-        },
-        dayText: {
-          tr: "Kristiansand havalimanında karşılama ve Grimstad'daki butik otelimize yerleşme.",
-          en: "Welcome at Kristiansand airport and check-in at our boutique hotel in Grimstad.",
-          no: "Velkommen på Kristiansand lufthavn og innsjekking på vårt herlige hotell i Grimstad.",
-        },
-      },
-      {
-        dayNumber: 2,
-        dayTitle: {
-          tr: "Ibsen'in İzinde Grimstad Kültür Turu",
-          en: "Grimstad Culture Tour in Ibsen's Footsteps",
-          no: "Grimstad kulturtur i Ibsens fotspor",
-        },
-        dayText: {
-          tr: "Grimstad sokaklarında yürüyüş, Ibsen Müzesi ziyareti ve yerel kahveciler.",
-          en: "Walking through the streets of Grimstad, visiting the Ibsen Museum and local coffee shops.",
-          no: "Vandring i Grimstads gater, besøk på Ibsenhuset og lokale kaffebarer.",
-        },
-      },
-      {
-        dayNumber: 3,
-        dayTitle: {
-          tr: "Takımadalar (Skjærgård) Tekne Turu",
-          en: "Archipelago (Skjærgård) Boat Tour",
-          no: "Skjærgård båttur",
-        },
-        dayText: {
-          tr: "Norveçlilerin yazlık rotası olan adalarda harika bir tekne turu ve deniz ürünleri akşam yemeği.",
-          en: "A wonderful boat tour around the islands and a seafood dinner.",
-          no: "En herlig båttur rundt øyene og sjømatmiddag.",
-        },
-      },
-      {
-        dayNumber: 4,
-        dayTitle: { tr: "Geri Dönüş", en: "Return Journey", no: "Hjemreise" },
-        dayText: {
-          tr: "Serbest zaman ve havalimanına transfer.",
-          en: "Free time and airport transfer.",
-          no: "Fritid og transport til flyplassen.",
-        },
-      },
-    ],
-  },
+  ...require("./data/grimstad-turlar.json"),
   {
     tourDirection: "TR_TO_NO",
     title: {

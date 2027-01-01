@@ -89,10 +89,10 @@ export default async function TourDetailPage({ params }: PageProps) {
           {/* INFO */}
           <span className="text-xs bg-gray-100 px-3 py-1 rounded mb-4 inline-block">
             {lng === "tr"
-              ? `${tour.durationDays} Gün / ${tour.durationDays - 1} Gece`
+              ? `${tour.durationDays} Gün / ${tour.nights ?? tour.durationDays - 1} Gece`
               : lng === "no"
-                ? `${tour.durationDays} dager / ${tour.durationDays - 1} netter`
-                : `${tour.durationDays} Days / ${tour.durationDays - 1} Nights`}
+                ? `${tour.durationDays} dager / ${tour.nights ?? tour.durationDays - 1} netter`
+                : `${tour.durationDays} Days / ${tour.nights ?? tour.durationDays - 1} Nights`}
           </span>
 
           <h1 className="text-3xl font-bold mb-4">
