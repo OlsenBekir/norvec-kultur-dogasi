@@ -31,3 +31,11 @@ test("gönderim hatası programı düşürmez", async () => {
   const bildir = bildirimOlustur({ alici: "a@b.no", gonder: async () => { throw new Error("deneme hatası"); } });
   assert.strictEqual(await bildir("soru"), false);
 });
+
+test("soru e-postasında yanıt adresi müşteridir", async () => {
+  const giden = [];
+  const bildir = bildirimOlustur({ alici: "a@b.no", gonder: async (m) => giden.push(m) });
+  await bildir("soru", { ad: "Ali", email: "ali@ornek.com", soru: "Bisiklet var mı?" });
+  assert.strictEqual(giden[0].replyTo.address, "ali@ornek.com");
+  assert.match(giden[0].text, /Bisiklet var mı/);
+});

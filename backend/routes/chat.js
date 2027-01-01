@@ -38,7 +38,7 @@ router.post("/iletisim", sinir, async (req, res) => {
   const bilgi = iletisimBilgisi(req.body);
   if (!bilgi) return res.status(400).json({ message: "Bilgiler eksik veya hatalı" });
   await Iletisim.create(bilgi);
-  bildirimGonder("soru");
+  bildirimGonder("soru", bilgi);
   res.json({ success: true });
 });
 
