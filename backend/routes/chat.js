@@ -5,6 +5,7 @@ const Iletisim = require("../models/Iletisim");
 const adminMi = require("../middleware/adminMi");
 const istekSiniri = require("../middleware/istekSiniri");
 const soruKaydet = require("../middleware/soruKaydet");
+const { bildirimGonder } = require("../services/bildirim");
 const { turlariGetir, listeCevabi, modeleSor } = require("../services/asistan");
 const { kuralCevabi, listeIstiyorMu, modelCevabi, iletisimBilgisi } = require("../services/chatKurallari");
 
@@ -37,6 +38,7 @@ router.post("/iletisim", sinir, async (req, res) => {
   const bilgi = iletisimBilgisi(req.body);
   if (!bilgi) return res.status(400).json({ message: "Bilgiler eksik veya hatalı" });
   await Iletisim.create(bilgi);
+  bildirimGonder("soru");
   res.json({ success: true });
 });
 

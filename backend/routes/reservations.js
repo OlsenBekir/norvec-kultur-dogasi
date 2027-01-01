@@ -3,6 +3,7 @@ const Reservation = require("../models/Reservation");
 const adminMi = require("../middleware/adminMi");
 const istekSiniri = require("../middleware/istekSiniri");
 const rezervasyonKontrol = require("../middleware/rezervasyonKontrol");
+const { bildirimGonder } = require("../services/bildirim");
 
 const router = express.Router();
 const sinir = istekSiniri(5, "Çok fazla istek. Biraz sonra tekrar deneyin.");
@@ -10,6 +11,7 @@ const sinir = istekSiniri(5, "Çok fazla istek. Biraz sonra tekrar deneyin.");
 // Herkese açık: rezervasyon isteği (req.body rezervasyonKontrol'de temizlenir)
 router.post("/", sinir, rezervasyonKontrol, async (req, res) => {
   await Reservation.create(req.body);
+  bildirimGonder("rezervasyon"); // beklenmez: e-posta hatası müşteriyi etkilemez
   res.json({ success: true });
 });
 
